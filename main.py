@@ -32,11 +32,18 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
-        for obj in asteroids:
-            if obj.collides_with(player):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
+                pygame.quit()
                 sys.exit()
+            for bullet in shots:
+                if bullet.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    bullet.kill()
+                    asteroid.kill()
+                    break
         for obj in drawable:
             obj.draw(screen)
         pygame.display.flip()
